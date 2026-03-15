@@ -1,0 +1,8 @@
+Package: aws-c-common
+Version: 0.12.6
+Depends: vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: f3567f7addb8b28053b3718bd16ec39b4a962a62b7695582d8e91e637cc6e60a
+Description: AWS common library for C
+Status: install ok half-installed

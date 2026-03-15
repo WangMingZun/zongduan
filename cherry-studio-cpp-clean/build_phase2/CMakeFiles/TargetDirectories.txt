@@ -1,0 +1,7 @@
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/CherryStudioCpp.dir
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/CherryStudioCpp_Phase2_Tests.dir
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/CherryStudioCpp_Phase3_Tests.dir
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/CryptoServiceV2_Tests.dir
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/RUN_TESTS.dir
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/ALL_BUILD.dir
+D:/zongduan/cherry-studio-cpp-clean/build_phase2/CMakeFiles/ZERO_CHECK.dir

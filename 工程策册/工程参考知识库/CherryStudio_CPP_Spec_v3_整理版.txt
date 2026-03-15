@@ -1,0 +1,594 @@
+# Cherry Studio C++ 重构·全智能桌面自动化系统
+## 技术设计说明书 VERSION 3.1（整理版）
+
+**文档编号**: CS-CPP-ARCH-003-v31
+**适用平台**: Windows 10 1903+ x64 / Windows 11 x64
+**编译工具链**: MSVC 2022 (v143) + CMake 3.26+ + vcpkg
+**C++ 标准**: C++20
+
+---
+
+## 第一章 项目总览
+
+### 1.1 项目目标
+
+将 Cherry Studio（Electron + React）重构为纯 C++ Win32 原生应用，实现：
+
+| 指标 | 原版（Electron） | 本项目目标 | 提升 |
+|------|------------------|------------|------|
+| 冷启动 | >5秒 | <1.5秒 | 3.3x |
+| 空闲内存 | >300MB | <80MB | 3.75x |
+| 安全性 | 明文存储 | AES-256-GCM 全链路加密 | 质的飞跃 |
+| 自动化 | 无 | 桌面全自动化（鼠标/键盘/窗口/进程） | 从无到有 |
+
+### 1.2 核心原则
+
+1. **原版每一功能必须有，且只能更好**：100% 功能覆盖 Cherry Studio v1.7.24
+2. **原生优先**：Win32 + Direct2D 1.1 + DirectWrite，禁止 Qt/wxWidgets/MFC
+3. **安全可控**：全链路加密，离线可用，数据不外泄
+4. **模块化**：层间单向依赖，禁止循环依赖
+
+### 1.3 强制技术规范
+
+```
+[1] C++20，MSVC 2022 v143，CMake 3.26+，vcpkg 管理依赖
+[2] UI：Win32 + Direct2D 1.1 + DirectWrite
+[3] 网络：WinHTTP（Windows 原生）
+[4] 加密：Windows CNG (BCrypt API)
+[5] 数据库：SQLite 3.45+ + sqlcipher + sqlite-vec
+[6] OCR：三引擎（Windows.Media.Ocr + Tesseract + PaddleOCR）
+[7] WebView2：仅用于 AI 小程序 + HTML 预览
+[8] 编译选项：/W4 /WX /permissive- /sdl /guard:cf /GS /utf-8
+```
+
+---
+
+## 第二章 总体架构
+
+### 2.1 六层架构
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ 表现层        Win32+D2D+DWrite 原生渲染 + WebView2（受限）   │
+├─────────────────────────────────────────────────────────────┤
+│ 应用逻辑层    对话 | 助手+Agent | 知识库RAG | 绘画 | 翻译   │
+│               联网搜索 | MCP | CodeTools | 桌面自动化 | 调度 │
+├─────────────────────────────────────────────────────────────┤
+│ 服务层        LLM(300+) | 图像生成 | 向量嵌入 | 联网搜索    │
+│               OCR | 屏幕捕获 | 输入注入 | 窗口控制 | 加密   │
+├─────────────────────────────────────────────────────────────┤
+│ 基础设施层    SQLite+sqlcipher | 日志 | 配置 | 事件总线    │
+│               线程池 | I18n | 崩溃保护 | 工具函数          │
+├─────────────────────────────────────────────────────────────┤
+│ 平台抽象层    Win32 | CNG | WinHTTP | DXGI/D2D/DWrite      │
+│               WinRT(OCR) | UIAutomation | ConPTY | DWM      │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 2.2 核心模块一览
+
+```
+src/
+├── infrastructure/          # 基础设施层（无上层依赖）
+│   ├── Logger.h/.cpp        # 分级异步日志
+│   ├── CrashHandler.h/.cpp  # SEH + MiniDump
+│   ├── Database.h/.cpp     # SQLite3 + sqlcipher
+│   ├── VectorStore.h/.cpp   # sqlite-vec 向量存储
+│   ├── Config.h/.cpp       # 配置管理
+│   ├── EventBus.h/.cpp     # 发布/订阅总线
+│   ├── ThreadPool.h/.cpp   # jthread 线程池
+│   ├── I18n.h/.cpp         # 多语言（20+）
+│   ├── AutoUpdater.h/.cpp   # 自动更新
+│   └── Utils.h/.cpp         # 工具函数
+│
+├── services/                # 服务层
+│   ├── http/                # WinHTTP 封装
+│   ├── crypto/              # AES-256-GCM + PBKDF2
+│   ├── llm/                 # 20+ 模型 Provider
+│   ├── imggen/              # DALL-E + Stable Diffusion
+│   ├── embed/               # 向量嵌入
+│   ├── rerank/              # Reranking
+│   ├── websearch/           # 联网搜索
+│   ├── backup/              # 本地 + WebDAV + S3
+│   ├── export/              # 9种导出格式
+│   ├── ocr/                 # 三引擎 OCR
+│   ├── screen/              # DXGI 屏幕捕获
+│   ├── input/               # 鼠标/键盘注入
+│   └── window/              # 窗口/进程控制
+│
+├── modules/                 # 应用逻辑层
+│   ├── chat/                # 对话管理
+│   ├── assistant/           # 助手系统
+│   ├── agent/               # Agent（持久化 session）
+│   ├── model/               # 模型注册
+│   ├── prompt/              # 提示词模板
+│   ├── knowledgebase/       # 知识库 RAG
+│   ├── paint/               # AI 绘画
+│   ├── translate/           # 翻译
+│   ├── notes/               # 笔记
+│   ├── mcp/                 # MCP 协议
+│   ├── codetools/           # CLI Agent
+│   ├── automation/          # 桌面自动化
+│   ├── scheduler/           # 任务调度
+│   └── ...
+│
+└── ui/                      # 表现层
+    ├── MainWindow.h/.cpp    # 主窗口
+    ├── Renderer.h/.cpp      # D2D 渲染
+    ├── Theme.h/.cpp         # 主题系统
+    ├── views/               # 各功能视图
+    ├── controls/            # 自定义控件
+    └── dialogs/             # 弹窗对话框
+```
+
+---
+
+## 第三章 核心功能模块
+
+### 3.1 对话系统（Chat Module）
+
+**核心功能**：
+- A01 多模型同题并行回答（一问多答，横向对比）
+- A02 助手（Assistant）与话题（Topic）双层结构
+- A03 实时流式 Markdown 渲染
+- A04 推理模型思考块折叠展开
+- A05 9种导出格式（Markdown/Word/图片/Notion/Obsidian/Siyuan/Yuque/Joplin）
+- A06-A30 其他对话功能（见附件功能清单）
+
+**关键类设计**：
+```cpp
+// 对话管理器
+class ChatManager {
+    // 对话生命周期管理
+    // 话题创建/切换/删除/置顶
+    // 多模型并行执行
+};
+
+// 流式处理器
+class StreamProcessor {
+    // SSE 解析（普通 delta / thinking / tool_calls）
+    // Markdown 增量渲染
+    // 思考块折叠管理
+};
+
+// 上下文管理
+class ContextManager {
+    // Token 估算（4个数字显示）
+    // 滑窗裁剪
+    // 清除上下文（不删历史）
+};
+```
+
+### 3.2 助手与 Agent 系统
+
+**助手（Assistant）**：
+- B01-B05 内置 300+ 预设 + 自定义 + 拖拽排序 + 导入导出
+
+**独立 Agent**：
+- B06 Agent 持久化 session（SQLite）
+- B07 内置 REST API Server（外部程序调用）
+- B08-B11 工具调用循环 + Call Trace 追踪
+- B12 向量 Reranking
+
+### 3.3 知识库 RAG
+
+- C01-C13 完整知识库功能（PDF/DOCX/PPTX/XLSX/TXT/MD/URL/Sitemap/Notes）
+- 向量嵌入 + 余弦相似度检索 + Reranking
+- 知识库导出分享
+
+### 3.4 桌面自动化引擎（全新能力）
+
+**55+ 节点类型**：
+
+| 类别 | 节点数 | 示例 |
+|------|--------|------|
+| 控制流 | 10 | Start/End/Condition/Loop/Wait/SubFlow/TryCatch |
+| 鼠标 | 9 | Move/Click/DoubleClick/RightClick/Scroll/Drag |
+| 键盘 | 4 | Press/Combo/TypeString |
+| 屏幕识别 | 9 | Screenshot/OcrRegion/FindElement/WaitForElement |
+| 窗口进程 | 10 | Activate/Close/Minimize/Maximize/FindWindow/StartProcess |
+| AI 增强 | 3 | LLMCall/OcrToVariable/AiDecision |
+| 剪贴板 | 3 | Read/Write/Clear |
+| 文件系统 | 6 | Read/Write/Delete/Copy/CreateFolder/ListFolder |
+| 系统 | 4 | Notification/PlaySound/RunShell/SetEnv |
+| 变量 | 4 | Set/Increment/StringFormat/RegexExtract |
+| 数据处理 | 4 | JsonParse/JsonFormat/ListGet/ListAppend |
+| 网络 | 2 | HttpRequest/WebhookWait |
+
+**可视化流程编辑器**：
+- D2D 自绘画布
+- 节点拖拽 + 贝塞尔曲线连线
+- 框选/复制/粘贴/撤销/重做
+- 缩放（0.2x ~ 4.0x）+ 平移 + 小地图
+- 断点调试 + 变量监视
+
+---
+
+## 第四章 能力增强系统（新增核心模块）
+
+### 4.1 能力增强适配层（Y01-Y07）
+
+**目标**：弥补大模型能力短板，实现"没能力→给辅助，有能力→可增益"
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    CapabilityEnhancer                        │
+├─────────────────────────────────────────────────────────────┤
+│  Y01 ModelCapabilities    能力标记系统                      │
+│  Y02 CapabilityConfig     统一配置（auto/manual/always）    │
+│  Y03 ReasoningEnhancer    推理增强（分解/反思/逐步推理）    │
+│  Y04 ToolAssistant        工具调用辅助（无function calling） │
+│  Y05 SearchProxy         联网搜索代理                        │
+│  Y06 VisionProxy         图像理解代理（OCR+描述）            │
+│  Y07 CapabilityEnhancer  统一入口                            │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**开关设计**：
+- **Auto**：自动检测模型能力，缺啥补啥
+- **Always**：无视模型能力，强制增强
+- **Manual**：用户手动触发
+
+### 4.2 全类型文件处理（Y08-Y11）
+
+**支持 50+ 文件类型**：
+- 文档：语音/PPT/TXT/Word/PDF/Excel/CSV/Markdown/笔记/电子书
+- 媒体：图片/视频/音频/GIF/动图/矢量图
+- 资源：压缩包/源码/脚本/插件/APP/驱动
+- 数据：JSON/XML/数据库/传感器数据/二维码
+- Web：网页/H5/游戏/直播流/弹幕
+- 创意：VR/AR/3D模型/CAD/思维导图/流程图
+
+### 4.3 智能 CLI 工作台（Y12-Y17）
+
+**目标**：在聊天页面内置 C++ CLI 工具，严格遵循铁律规则，全自动项目执行
+
+#### 4.3.1 铁律规则引擎
+
+```
+7 条铁律：
+1. 收到任务自动提取"用户要求"+"用户说明"作为全程指导
+2. 每个环节边写边编译边对照验证
+3. 每一小节完成必全局回顾核查验证
+4. 全程记录、透明可追溯
+5. 保证最次功能质量满足用户所有要求
+6. 可覆盖全指标而不可不达标
+7. 过程中用户要求调整直至项目全部完成
+```
+
+#### 4.3.2 "用户要求"与"用户说明"定义
+
+这两个概念是整个 CLI 执行的"宪法"，所有行为必须严格对照：
+
+| 概念 | 定义 | 示例 |
+|------|------|------|
+| **用户要求** | 用户想要达成的**目标/结果**，回答"做什么" | "帮我写一个Windows计算器" |
+| **用户说明** | 额外的**约束条件、技术要求、偏好说明**，回答"怎么做" | "用MFC实现"、"要有历史记录"、"界面要深色主题" |
+
+**提取机制**：
+```
+用户消息 → LLM 分析 → 结构化提取 → 存入任务上下文
+
+提取结果示例：
+{
+  "user_requirement": "写一个Windows计算器",
+  "user_instructions": [
+    "使用MFC框架",
+    "支持加减乘除",
+    "要有计算历史记录功能",
+    "界面采用深色主题",
+    "打包成可执行文件"
+  ]
+}
+```
+
+**后续执行流程**：
+```
+每个执行步骤 → 对照"用户要求" → 验证是否偏离目标
+每个执行步骤 → 对照"用户说明" → 验证是否满足约束
+```
+
+**模块设计**：
+- Y12 CLIRuleEngine 铁律规则引擎（负责提取+验证）
+- Y13 心跳修复机制（5秒检测，3次自动修复后升级人工）
+- Y14 CLIExecutor 执行器（构建/测试/安装包生成）
+- Y15 CLISandbox 安全沙箱（权限/内存/时间限制）
+- Y16-Y17 聊天集成（边干活边聊天，进度流式推送）
+
+### 4.4 C++ 技能工作台（Y18-Y21）
+
+**目标**：自我造技能、测试、安装、优化
+
+```
+Y18 SkillWorkbench    工作台（创建/编辑/编译/测试/安装）
+Y19 SkillGenerator    AI 辅助生成（自然语言→代码）
+Y20 SkillSecurityTester 安全测试（漏洞扫描/签名验证）
+Y21 SkillMarket       技能市场（发布/下载/评分）
+```
+
+### 4.5 多模型讨论内核（Y22-Y26）
+
+**两层开关设计**：
+
+```
+Layer 1（原始能力层）
+├── use_raw_capability
+├── use_deep_thinking
+└── enabled_models
+
+Layer 2（增强层）
+├── use_enhancement（规划分析辅助）
+├── reasoning_config
+├── tool_config
+└── search_config
+```
+
+**角色管理**：
+- Host（主人/需求者）：发起讨论，最终决策
+- Participant（参与者）：提供专业意见
+- Observer（观察者）：旁听学习
+
+**输出格式**：支持 50+ 格式（PPT/Word/PDF/图片/视频/音频...）
+
+### 4.6 多任务并行系统（Y27-Y29）
+
+```
+Y27 TaskScheduler    任务调度（优先级队列）
+Y28 ResourceManager  资源管理（CPU/内存/并发限制）
+Y29 ChatIntegration  聊天集成（进度推送/边干活边聊天）
+```
+
+---
+
+## 第五章 万用大模型 API 接入引擎
+
+### 5.1 统一协议结构体
+
+```cpp
+// 统一请求
+struct ChatRequest {
+    QString model;
+    QVector<ChatMessage> messages;
+    float temperature = 0.7f;
+    int max_tokens = 4096;
+    bool stream = true;
+    int priority_level = 5;     // 1-10，10为最高
+    bool skip_cache = false;
+    QMap<QString, QString> ext_params;
+};
+
+// 统一响应
+struct ChatResponse {
+    QString content;
+    int prompt_tokens = 0;
+    int completion_tokens = 0;
+    int total_tokens = 0;
+    bool success = true;
+    QString error_msg;
+    QString used_model;         // 自动切换时标记
+    QString route_info;
+    uint64_t latency_ms = 0;
+};
+```
+
+### 5.2 配置化万用适配层
+
+**内置 20+ 主流模型模板**：
+- OpenAI / Anthropic / Google Gemini
+- 百度文心 / 阿里通义 / 智谱 GLM / Kimi
+- DeepSeek / MiniMax / Groq / Perplexity
+- Ollama / LM Studio（本地）
+
+**自定义模型**：填 3 个参数（API地址、模型名、密钥）自动生成适配模板
+
+### 5.3 调度引擎核心
+
+**健康度评分**：
+```
+健康度 = 成功率*50 + (1000/响应耗时)*20 + (1-限流率)*20 + (1-错误率)*10
+
+≥90：优质（优先调度）
+70-89：可用（备用调度）
+50-69：风险（兜底调度）
+＜50：故障（自动熔断）
+```
+
+**核心机制**：
+
+| 机制 | 功能 |
+|------|------|
+| **无感自动切换** | 触发条件：健康度<70 / 连续2次失败 / 限流 / 超时 → 0延迟切换 |
+| **极速抢跑** | 优先级≥8 同时向 TOP2 健康线路发请求，取最快返回 |
+| **密钥池轮询** | 多 Key 轮询，单 Key 限流自动切换备用 |
+| **弱网优化** | HTTP/3(QUIC)、流式续传、智能超时 |
+
+### 5.4 兜底能力
+
+**语义缓存**：
+- L1 内存缓存（LRU，1000条）
+- L2 磁盘缓存（SQLite 加密）
+- 语义级匹配（本地嵌入模型，相似度≥0.95 命中）
+
+**本地模型兜底**：
+- llama.cpp 封装，GGUF 格式
+- 外网全断时自动切换本地模型
+
+---
+
+## 第六章 数据设计
+
+### 6.1 数据库 Schema
+
+**表结构**（sqlcipher AES-256 加密）：
+
+| 表名 | 说明 |
+|------|------|
+| app_meta | schema_version, install_id |
+| conversations | 对话（含置顶/收藏/AI命名） |
+| messages | 消息（含 tool_call/thinking，加密存储） |
+| assistants | 助手（含 MCP/工具权限） |
+| agent_sessions | Agent 持久化 session |
+| call_traces | 调用链追踪 |
+| providers | 模型服务商（含多 API Key 加密） |
+| provider_models | 模型列表 |
+| prompt_templates | 提示词模板 |
+| notes | 笔记（Markdown） |
+| knowledge_bases | 知识库 |
+| kb_chunks | 知识块（向量存储） |
+| automation_flows | 自动化流程 |
+| scheduled_tasks | 调度任务 |
+| backup_config | 备份配置（加密） |
+| ... | 更多表见详细设计 |
+
+### 6.2 安全设计
+
+| 安全项 | 实现 |
+|--------|------|
+| API Keys | AES-256-GCM 加密，多 Key 轮询 |
+| 对话内容 | messages.content_blob 加密 |
+| 思考过程 | thinking_blob 单独加密 |
+| 笔记内容 | notes.content_blob 加密 |
+| SQLite 整库 | sqlcipher AES-256 |
+| 备份配置 | config_json AES 加密 |
+| 密钥派生 | PBKDF2-SHA256，310,000 次迭代 |
+| 内存安全 | API Key 使用后 100ms 内 SecureZeroMemory |
+| 网络安全 | 全 HTTPS，证书验证强制 |
+
+---
+
+## 第七章 性能与质量指标
+
+| 指标 | 目标 | 测试方法 |
+|------|------|----------|
+| 冷启动 | <1500ms | Release 构建，10次平均 |
+| 空闲 RAM | <80MB | Task Manager 连续 5 分钟 |
+| 流式 TTFT | <500ms | 发送→首字符显示 |
+| OCR 延迟 | <200ms/1080p | 区域识别 |
+| 向量检索 | <50ms/top-5 | 10万 chunk |
+| 文档摄入 | >100 pages/min | PDF 测试集 |
+| UI 帧率 | ≥60fps | 渲染性能 |
+| 节点执行 | <50ms/节点 | 自动化引擎 |
+
+**稳定性**：
+- 空闲 72 小时无崩溃/无内存泄漏
+- 8 路并行自动化 + 1 路对话同时运行
+- 知识库 10 万 chunk 完整索引
+- WebView2 进程隔离
+- 单元测试覆盖率 ≥80%
+
+---
+
+## 第八章 实施路线图
+
+### Phase 1-4：基础设施
+- Phase 1：项目骨架 + 日志 + 崩溃处理
+- Phase 2：数据库 + 配置 + 事件总线
+- Phase 3：HTTP + 加密 + 线程池
+- Phase 4：UI 框架 + 主窗口
+
+### Phase 5-8：核心功能
+- Phase 5：对话系统 + Markdown 渲染
+- Phase 6：助手/Agent 系统 + MCP
+- Phase 7：知识库 RAG
+- Phase 8：绘画 + 翻译
+
+### Phase 9-12：扩展功能
+- Phase 9：联网搜索 + Notes + 文件管理
+- Phase 10：备份/导出 + 全局搜索
+- Phase 11：快捷助手 + 小程序
+- Phase 12：自动更新 + 主题系统
+
+### Phase 13-16：自动化（全新能力）
+- Phase 13：输入注入 + 窗口控制
+- Phase 14：屏幕捕获 + OCR
+- Phase 15：流程编辑器 + 任务调度
+- Phase 16：完整测试 + 优化
+
+### Phase 17-22：新增模块（Y 系列）
+- Phase 17：能力增强适配层（Y01-Y07）
+- Phase 18：全类型文件处理（Y08-Y11）
+- Phase 19：智能 CLI 工作台（Y12-Y17）
+- Phase 20：C++ 技能工作台（Y18-Y21）
+- Phase 21：多模型讨论内核（Y22-Y26）
+- Phase 22：多任务并行系统（Y27-Y29）
+
+---
+
+## 附录 A：功能覆盖确认表
+
+### 原版功能（100% 覆盖）
+
+| 模块 | 功能数 | 状态 |
+|------|--------|------|
+| A. 核心对话 | 30 | ✓ |
+| B. 助手与 Agent | 12 | ✓ |
+| C. 知识库 RAG | 13 | ✓ |
+| D. AI 绘画 | 8 | ✓ |
+| E. 翻译 | 6 | ✓ |
+| F. 快捷助手 | 8 | ✓ |
+| G. AI 小程序 | 5 | ✓ |
+| H. MCP | 9 | ✓ |
+| I. Code Tools | 7 | ✓ |
+| J. 联网搜索 | 4 | ✓ |
+| K. Notes | 4 | ✓ |
+| L. 文件管理 | 4 | ✓ |
+| M. 全局搜索 | 4 | ✓ |
+| N. 数据备份 | 5 | ✓ |
+| O. 第三方导出 | 5 | ✓ |
+| P. 个性化 | 12 | ✓ |
+| Q. 模型服务 | 9 | ✓ |
+| R. 系统与高级 | 11 | ✓ |
+
+### 超越原版（全新能力）
+
+| 模块 | 说明 |
+|------|------|
+| X01 | 系统级桌面全自动化 |
+| X02 | 可视化节点式流程编排 |
+| X03 | 任务调度系统 |
+| X04 | AES-256-GCM 全链路加密 |
+| X05 | sqlcipher 数据库加密 |
+| X06 | 启动<1.5s，空闲<80MB |
+| X07 | 屏幕 OCR + 元素定位 |
+| X08 | DXGI 高性能屏幕捕获 |
+
+### 新增核心模块（Y 系列）
+
+| 模块 | 功能 |
+|------|------|
+| Y01-Y07 | 能力增强适配层 |
+| Y08-Y11 | 全类型文件处理 |
+| Y12-Y17 | 智能 CLI 工作台 |
+| Y18-Y21 | C++ 技能工作台 |
+| Y22-Y26 | 多模型讨论内核 |
+| Y27-Y29 | 多任务并行系统 |
+
+---
+
+## 附录 B：内置模型列表（300+）
+
+详见 `resources/models.json`，包含：
+- OpenAI (GPT-4o/o1/Embedding)
+- Anthropic (Claude Opus/Sonnet/Haiku)
+- Google Gemini (2.0/1.5 Pro/Flash)
+- Azure OpenAI
+- DeepSeek (V3/R1)
+- 阿里通义千问 (Qwen)
+- 智谱 GLM
+- Kimi (Moonshot)
+- 百度文心
+- MiniMax
+- Groq
+- Perplexity
+- Mistral
+- Fireworks
+- SiliconFlow
+- Together
+- Ollama（本地）
+- LM Studio（本地）
+
+---
+
+*文档版本：3.1*
+*整理日期：2026-03-15*
+*基于：CherryStudio_CPP_Spec_v3_Ultimate.txt*

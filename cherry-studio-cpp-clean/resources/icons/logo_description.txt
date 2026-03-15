@@ -1,0 +1,16 @@
+Cherry Studio C++ Logo Design
+
+Logo Concept:
+- A modern, professional logo combining a cherry symbol with AI/tech elements
+- The logo features two overlapping cherries (representing "Cherry Studio")
+- One cherry is red (traditional cherry color), the other is blue (representing technology and AI)
+- The cherries are stylized with a clean, minimalist design
+- The red cherry has a subtle "C" shape carved into it (representing C++)
+- The blue cherry has a subtle "AI" neural network pattern inside
+- The text "Cherry Studio" is in a modern sans-serif font above the cherries
+- The text "C++" is in a smaller size below or beside, with the ++ symbol designed as a circuit board pattern
+- The color palette is cherry red, tech blue, and clean white/gray for text
+- The overall design suggests the fusion of natural elegance (cherry) with cutting-edge technology (AI, C++)
+
+The logo is designed to be scalable, working well as a small application icon or larger promotional material.
+The design is modern, professional, and clearly communicates the product's focus on AI technology with C++.

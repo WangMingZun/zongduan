@@ -1,0 +1,8 @@
+Package: aws-c-event-stream
+Version: 0.5.9
+Depends: aws-c-common, aws-c-io, aws-checksums, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 8ce3e2d9f9df55123b5569fe3e64bb0a3db14ca56dd2dfe612370aee2f173645
+Description: C99 implementation of the vnd.amazon.event-stream content-type.
+Status: install ok installed

@@ -1,0 +1,29 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "vcpkg",
+      "displayName": "使用 vcpkg 配置",
+      "description": "配置项目以使用 vcpkg 管理依赖",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Release",
+      "displayName": "Release 构建",
+      "configurePreset": "vcpkg",
+      "configuration": "Release"
+    },
+    {
+      "name": "Debug",
+      "displayName": "Debug 构建",
+      "configurePreset": "vcpkg",
+      "configuration": "Debug"
+    }
+  ]
+}

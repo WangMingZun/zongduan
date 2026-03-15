@@ -1,0 +1,8 @@
+Package: aws-c-mqtt
+Version: 0.14.0
+Depends: aws-c-http, aws-c-io, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: d76836d391cb6e6d3d002f8a02d9029bb92a8b1472bee8ded59f362930f6eace
+Description: C99 implementation of the MQTT 3.1.1 specification.
+Status: install ok installed

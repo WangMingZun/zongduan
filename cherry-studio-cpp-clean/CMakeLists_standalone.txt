@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.26)
+project(CherryStudioCppStandalone VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Windows-specific settings
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# Add standalone executable
+add_executable(CherryStudioCppStandalone WIN32
+    standalone_demo.cpp
+)
+
+# Set Windows subsystem
+set_target_properties(CherryStudioCppStandalone PROPERTIES
+    LINK_FLAGS "/SUBSYSTEM:CONSOLE"
+)
+
+# Include directories
+target_include_directories(CherryStudioCppStandalone 
+    PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+# Compiler options
+if(MSVC)
+  target_compile_options(CherryStudioCppStandalone PRIVATE
+    /W4 /permissive- /sdl /guard:cf /GS /utf-8 /Zc:__cplusplus
+  )
+endif()
+
+# Add preprocessor definitions
+target_compile_definitions(CherryStudioCppStandalone PRIVATE
+  UNICODE
+  _UNICODE
+  WIN32_LEAN_AND_MEAN
+)

@@ -1,0 +1,38 @@
+Cherry Studio C++ - 构建与安装说明
+
+1. 安装必要工具：
+   - Visual Studio 2022 (包含C++开发工具)
+   - CMake 3.26 或更高版本
+   - NSIS (Nullsoft Scriptable Install System) 用于创建安装包
+
+2. 构建项目：
+   - 打开Visual Studio开发者命令提示符
+   - 进入项目目录：cd d:\zongduan\cherry-studio-cpp-clean
+   - 创建构建目录：mkdir build_release && cd build_release
+   - 配置项目：cmake .. -A x64
+   - 编译项目：cmake --build . --config Release
+
+3. 创建安装包：
+   - 确保Release目录中有CherryStudioCpp.exe文件
+   - 运行：makensis "CherryStudioCpp-Full-Setup.nsi"
+   - 这将生成 CherryStudioCpp-Setup.exe 安装程序
+
+4. 已构建的可执行文件：
+   - d:\zongduan\cherry-studio-cpp-clean\build_test\Release\CherryStudioCppDemo.exe
+   - d:\zongduan\cherry-studio-cpp-clean\build_standalone\Release\CherryStudioCppStandalone.exe
+
+5. 项目特点：
+   - C++20 编写，原生Win32界面
+   - 支持300+ AI模型，涵盖OpenAI、Anthropic、Google等提供商
+   - 内置知识库RAG系统、AI绘图、翻译等功能
+   - 桌面自动化引擎，支持可视化流程编排
+   - 完整的MCP (Model Context Protocol) 支持
+   - 多语言支持（20+语言）
+   - AES-256-GCM端到端加密
+
+6. 运行时依赖：
+   - SQLite3, SqlCipher (加密数据库)
+   - nlohmann/json (JSON处理)
+   - Tesseract (OCR功能)
+   - AWS SDK (S3备份)
+   - Direct2D/DirectWrite (渲染引擎)

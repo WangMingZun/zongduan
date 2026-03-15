@@ -1,0 +1,9 @@
+Package: aws-sdk-cpp
+Version: 1.11.760
+Depends: aws-crt-cpp, vcpkg-cmake, vcpkg-cmake-config, zlib
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 4e1a75e6195cc0e30860366d64a9ae900bd6bb00fffa236f06398564f6148cb9
+Description: AWS SDK for C++
+Default-Features: dynamodb, kinesis, s3
+Status: install ok half-installed

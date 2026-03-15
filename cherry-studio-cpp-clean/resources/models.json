@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "providers": [
+    {
+      "id": "openai", 
+      "name": "OpenAI", 
+      "type": "openai",
+      "api_base": "https://api.openai.com/v1",
+      "models": [
+        {
+          "id": "gpt-4o", 
+          "display": "GPT-4o", 
+          "vision": true, 
+          "function_call": true, 
+          "max_ctx": 128000, 
+          "type": "chat"
+        },
+        {
+          "id": "gpt-4o-mini", 
+          "display": "GPT-4o Mini", 
+          "vision": true, 
+          "function_call": true, 
+          "max_ctx": 128000, 
+          "type": "chat"
+        },
+        {
+          "id": "o1", 
+          "display": "o1", 
+          "vision": false, 
+          "function_call": false, 
+          "max_ctx": 200000, 
+          "type": "reasoning"
+        },
+        {
+          "id": "dall-e-3", 
+          "display": "DALL-E 3", 
+          "type": "image"
+        },
+        {
+          "id": "text-embedding-3-small", 
+          "display": "Embedding 3 Small", 
+          "dim": 1536, 
+          "type": "embed"
+        }
+      ]
+    },
+    {
+      "id": "anthropic", 
+      "name": "Anthropic", 
+      "type": "anthropic",
+      "api_base": "https://api.anthropic.com",
+      "models": [
+        {
+          "id": "claude-3-5-sonnet-20241022", 
+          "display": "Claude 3.5 Sonnet", 
+          "vision": true, 
+          "function_call": true, 
+          "reasoning": true, 
+          "max_ctx": 200000, 
+          "type": "chat"
+        }
+      ]
+    }
+  ]
+}

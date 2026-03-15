@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\zongduan\cherry-studio-cpp-clean\build_standalone\CMakeFiles\1931b3686b22c38287818543766fc078\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{B0A932F4-A95D-3241-A967-54FB2F884368}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

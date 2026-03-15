@@ -1,0 +1,31 @@
+# Cherry Studio C++ 安装程序生成说明
+
+## 安装程序位置
+NSIS脚本文件：d:\zongduan\cherry-studio-cpp-clean\CherryStudioCpp-Full-Setup.nsi
+
+## 如何生成安装程序
+1. 下载并安装NSIS (Nullsoft Scriptable Install System)
+   - 访问 https://nsis.sourceforge.io/Download
+   - 下载最新版本并安装
+
+2. 编译安装脚本
+   - 打开NSIS (开始菜单 -> Nullsoft Scriptable Install System)
+   - 选择 "Compile NSIS Script"
+   - 选择文件：d:\zongduan\cherry-studio-cpp-clean\CherryStudioCpp-Full-Setup.nsi
+   - 点击"打开"开始编译
+
+3. 生成的安装程序
+   - 编译完成后，将在 d:\zongduan\cherry-studio-cpp-clean\ 目录下生成：
+   - CherryStudioCpp-Full-Setup.exe
+
+## 安装程序功能
+- 自动在桌面创建快捷方式
+- 在开始菜单创建程序组
+- 注册 cherrystudio:// 协议
+- 创建卸载程序
+- 安装到 Program Files\CherryStudioCpp 目录
+
+## 可执行文件位置
+- 编译后的主程序：d:\zongduan\cherry-studio-cpp-clean\build_standalone\Release\CherryStudioCpp.exe
+- 大小：约220KB
+- 功能：AI桌面自动化系统，支持300+ AI模型

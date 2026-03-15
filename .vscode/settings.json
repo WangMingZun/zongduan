@@ -1,0 +1,6 @@
+{
+    "cmake.configureArgs": [],
+    "Codegeex.RepoIndex": true,
+    "CodeGPT.apiKey": "Bedrock",
+    "git.ignoreLimitWarning": true
+}

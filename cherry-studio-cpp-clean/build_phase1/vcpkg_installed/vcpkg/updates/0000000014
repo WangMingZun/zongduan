@@ -1,0 +1,8 @@
+Package: aws-c-io
+Version: 0.26.1
+Depends: aws-c-cal, aws-c-common, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: c8bc18a6d21e27e45c7e03d2e315d85b81f9c14400c4ee3adacdb9ffd588ddc6
+Description: Handles all IO and TLS work for application protocols.
+Status: install ok half-installed

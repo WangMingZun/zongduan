@@ -1,0 +1,119 @@
+cmake_minimum_required(VERSION 3.26)
+project(CherryStudioCpp VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# Find packages
+find_package(SQLite3 REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(Tesseract REQUIRED)
+
+# 编译器选项
+
+
+
+
+# 明确列出要编译的源文件（排除 UI）
+set(CORE_SOURCES
+    # 主文件
+    src/main_with_checks.cpp
+    src/Application.cpp
+    
+    # Infrastructure
+    src/infrastructure/Logger.cpp
+    src/infrastructure/CrashHandler.cpp
+    src/infrastructure/Database.cpp
+    src/infrastructure/EventBus.cpp
+    src/infrastructure/I18n.cpp
+    src/infrastructure/ThreadPool.cpp
+    src/infrastructure/Utils.cpp
+    src/infrastructure/Config.cpp
+    src/infrastructure/VectorStore.cpp
+    src/infrastructure/AutoUpdater.cpp
+    
+    # Services - HTTP
+    src/services/http/HttpClient.cpp
+    
+    # Services - Crypto
+    src/services/crypto/CryptoService.cpp
+    
+    # Services - LLM Providers
+    src/services/llm/LLMService.cpp
+    src/services/llm/LLMProviderFactory.cpp
+    src/services/llm/OpenAIProvider.cpp
+    src/services/llm/AnthropicProvider.cpp
+    src/services/llm/GeminiProvider.cpp
+    src/services/llm/AzureProvider.cpp
+    src/services/llm/DeepSeekProvider.cpp
+    src/services/llm/QwenProvider.cpp
+    src/services/llm/ZhipuProvider.cpp
+    src/services/llm/MoonshotProvider.cpp
+    src/services/llm/BaiduProvider.cpp
+    src/services/llm/GroqProvider.cpp
+    src/services/llm/MistralProvider.cpp
+    src/services/llm/FireworksProvider.cpp
+    src/services/llm/SiliconFlowProvider.cpp
+    src/services/llm/TogetherProvider.cpp
+    src/services/llm/PerplexityProvider.cpp
+    src/services/llm/CustomProvider.cpp
+)
+
+# 过滤掉可能不存在的文件（手动验证）
+set(VERIFIED_SOURCES
+    # 主文件
+    src/main_with_checks.cpp
+    src/Application.cpp
+    
+    # Infrastructure
+    src/infrastructure/Logger.cpp
+    src/infrastructure/CrashHandler.cpp
+    src/infrastructure/Database.cpp
+    src/infrastructure/EventBus.cpp
+    src/infrastructure/I18n.cpp
+    src/infrastructure/ThreadPool.cpp
+    src/infrastructure/Utils.cpp
+    src/infrastructure/Config.cpp
+    src/infrastructure/VectorStore.cpp
+    src/infrastructure/AutoUpdater.cpp
+    
+    # 其他已验证的文件会自动包含在GLOB中
+)
+
+# 添加可执行文件 - 暂时不包含 UI
+add_executable(CherryStudioCpp 
+    ${CORE_SOURCES}
+    # resources/resources.rc  # 暂时排除资源文件
+)
+
+if(MSVC)
+  target_compile_options(CherryStudioCpp PRIVATE
+    /W4 /WX /permissive- /sdl /guard:cf /GS /utf-8 /Zc:__cplusplus
+  )
+endif()
+
+target_compile_definitions(CherryStudioCpp PRIVATE
+  UNICODE
+  _UNICODE
+  WIN32_LEAN_AND_MEAN
+  _CRT_SECURE_NO_WARNINGS
+)
+
+# 包含目录
+target_include_directories(CherryStudioCpp PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/infrastructure
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/services
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/modules
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/controls
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/views
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui/dialogs
+)
+
+target_link_libraries(CherryStudioCpp
+    SQLite::SQLite3
+    nlohmann_json::nlohmann_json
+    Tesseract::libtesseract
+)

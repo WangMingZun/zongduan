@@ -1,0 +1,51 @@
+---
+# .clang-format - Cherry Studio C++ 代码格式化规范
+Language:        Cpp
+BasedOnStyle:  LLVM
+
+# 缩进
+IndentWidth:   4
+TabWidth:      4
+UseTab:        Never
+ContinuationIndentWidth: 4
+
+# 列宽
+ColumnLimit:   120
+
+# 指针和引用对齐
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# 访问修饰符缩进
+AccessModifierOffset: -4
+
+# 函数参数
+AllowAllArgumentsOnNextLine: true
+BinPackArguments: true
+
+# 包含头文件排序
+SortIncludes: true
+IncludeBlocks: Preserve
+IncludeCategories:
+  - Regex: '^<.*\.h>'
+    Priority: 1
+  - Regex: '^<.*>'
+    Priority: 2
+  - Regex: '.*'
+    Priority: 3
+
+# 空格
+SpaceAfterCStyleCast: true
+SpaceBeforeAssignmentOperators: true
+SpacesBeforeTrailingComments: 1
+
+# 换行
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+
+# 其他
+FixNamespaceComments: true
+NamespaceIndentation: All
+...

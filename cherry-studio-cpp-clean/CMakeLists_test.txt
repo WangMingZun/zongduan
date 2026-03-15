@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.26)
+project(CherryStudioCppTest VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 只添加确实存在的核心文件
+add_executable(CherryStudioCppTest WIN32
+    src/main_with_checks.cpp
+    src/Application.cpp
+    src/Application.h
+    
+    # Infrastructure - 只添加确实存在的文件
+    src/infrastructure/Logger.cpp
+    src/infrastructure/Logger.h
+    src/infrastructure/CrashHandler.cpp
+    src/infrastructure/CrashHandler.h
+    src/infrastructure/Database.cpp
+    src/infrastructure/Database.h
+    src/infrastructure/EventBus.cpp
+    src/infrastructure/EventBus.h
+    src/infrastructure/Events.h
+    src/infrastructure/Utils.cpp
+    src/infrastructure/Utils.h
+    
+    # 服务层 - 只添加确实存在的文件
+    src/services/http/HttpClient.cpp
+    src/services/http/HttpClient.h
+    src/services/crypto/CryptoService.cpp
+    src/services/crypto/CryptoService.h
+    
+    # 模块 - 只添加确实存在的文件
+    src/modules/chat/ChatManager.cpp
+    src/modules/chat/ChatManager.h
+    src/modules/assistant/AssistantManager.cpp
+    src/modules/assistant/AssistantManager.h
+    
+    # UI - 只添加确实存在的文件
+    src/ui/UIFramework.cpp
+    src/ui/UIFramework.h
+    src/ui/MainWindow.cpp
+    src/ui/MainWindow.h
+)
+
+# 编译器选项
+if(MSVC)
+  target_compile_options(CherryStudioCppTest PRIVATE
+    /W4 /WX /permissive- /sdl /guard:cf /GS /utf-8 /Zc:__cplusplus
+  )
+endif()
+
+# 预处理器定义
+target_compile_definitions(CherryStudioCppTest PRIVATE
+  UNICODE
+  _UNICODE
+  WIN32_LEAN_AND_MEAN
+  _CRT_SECURE_NO_WARNINGS
+)

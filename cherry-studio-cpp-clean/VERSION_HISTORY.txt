@@ -1,0 +1,147 @@
+Cherry Studio C++ - 版本记录
+============================
+
+v1.0.0 (2026-03-10) - 正式发布版
+--------------------------------
+功能特性：
+- 完整的AI对话功能（支持300+模型，20+提供商）
+- 助手与话题双层对话组织结构
+- 实时流式Markdown渲染
+- 推理模型思考块折叠展开
+- 对话导出（Markdown/Word/图片/Notion/Obsidian/Siyuan/Yuque/Joplin）
+- 输入框翻译、联网搜索、知识库、MCP开关
+- Token估算显示（4个数字）
+- 消息设置（分隔线、布局、代码高亮主题）
+- 消息右键菜单（复制/编辑/重生成/删除/收藏/翻译）
+- 对话内模型切换、上传图片/文档
+- 对话Fork、置顶/重命名/删除/自动命名
+- 对话内全文搜索、收藏消息管理
+
+助手与Agent系统：
+- 300+内置预设助手市场
+- 自定义助手（名称/头像/系统提示词/绑定模型/参数/MCP）
+- AI优化Prompt
+- 助手拖拽排序、导入/导出
+- 独立Agent系统（持久化SQLite session）
+- Agent内置REST API Server
+- AskUserQuestion工具
+- 工具调用循环、调用链追踪
+- 向量Reranking
+
+知识库RAG：
+- 多知识库管理
+- 文档摄入（PDF/DOCX/PPTX/XLSX/TXT/MD/URL/Sitemap）
+- 文档分块策略（固定大小+重叠+语义边界）
+- 向量嵌入（OpenAI/Ollama本地等）
+- 余弦相似度检索、Reranking
+- 知识库实时检索测试、导出
+- 文档状态追踪
+
+AI绘图：
+- 专用绘画面板
+- 正向/负向提示词输入
+- 多模型支持（DALL-E 3/2/SD等）
+- 参数调节（尺寸/步数/CFG Scale/风格/质量）
+- 绘画历史、图片操作
+
+翻译：
+- 独立翻译面板
+- 语言自动检测
+- 50+语言支持
+- 翻译历史记录
+
+快捷助手：
+- 全局热键激活
+- 自动读取剪贴板/划选文本
+- 快捷问答/翻译/内容总结/解释说明
+- 结果复制到剪贴板
+
+AI小程序：
+- 嵌入WebView2多标签页
+- 内置常用AI网页工具
+- 按地区过滤显示
+- 独立Session/Cookie隔离
+
+MCP（Model Context Protocol）：
+- stdio/SSE/HTTP传输协议
+- JSON-RPC 2.0完整实现
+- MCP服务器管理
+- MCP工具列表、权限管理
+- 内置MCP插件
+- MCP自动安装
+
+Code Tools & CLI Agent：
+- 嵌入式CLI Agent终端
+- Claude Code集成
+- 工作目录选择、环境变量配置
+
+联网搜索：
+- Tavily/Exa/Bing/Google/Baidu等
+- 搜索结果作为上下文注入
+- 结果压缩模式
+
+Notes笔记功能：
+- 内置Markdown编辑器
+- 笔记管理（创建/编辑/删除/搜索）
+- 笔记可加入知识库RAG
+
+文件统一管理：
+- 对话附件/绘画图片/知识库文档统一管理
+- 分类标签过滤、文件搜索
+
+全局搜索：
+- 跨对话历史、知识库文档、提示词模板、助手全文检索
+
+数据备份与恢复：
+- 本地备份、WebDAV备份、S3兼容对象存储备份
+- 定时自动备份、一键恢复
+
+第三方导出集成：
+- Notion/Obsidian/Siyuan Note/Yuque/Joplin
+
+个性化与界面定制：
+- 亮色/暗色主题、透明窗口
+- 自定义CSS、自定义助手头像
+- 侧边栏功能项隐藏/重排序
+- 字体设置、语言设置（20+语言）
+- 对话布局、代码块高亮主题
+
+模型服务配置：
+- 300+模型预设（OpenAI/Gemini/Anthropic/Azure等）
+- 多API Key轮询
+- 一键自动获取模型列表
+- 精准头像匹配
+- 自定义参数配置
+
+系统与高级功能：
+- 自动更新系统、多更新通道
+- cherrystudio://深度链接
+- 系统托盘图标、开机自启
+- 全局快捷键、代理设置
+- OCR（Windows原生+Tesseract+PaddleOCR）
+- 企业版特性
+
+超越原版功能：
+- 系统级桌面全自动控制（鼠标/键盘/窗口/进程）
+- 可视化节点式流程编排（55+节点类型）
+- 任务调度系统（Cron/间隔/单次/事件触发）
+- AES-256-GCM全链路加密
+- sqlcipher数据库加密
+- C++原生：启动<1.5s，空闲<80MB
+- 屏幕OCR+图像元素定位
+- DXGI高性能屏幕捕获（<2ms/帧）
+
+技术架构：
+- C++20，MSVC 2022 v143
+- Win32+Direct2D 1.1+DirectWrite原生渲染
+- SQLite 3.45+ + sqlcipher + sqlite-vec
+- Windows原生API（WinHTTP/CNG/DXGI等）
+- nlohmann/json 3.11+
+- Tesseract/PaddleOCR三引擎OCR
+- AWS SDK for C++（S3备份）
+
+安全特性：
+- AES-256-GCM端到端加密
+- API Key本地安全存储（不上传）
+- sqlcipher数据库加密
+- 内存安全和日志脱敏

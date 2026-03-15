@@ -1,0 +1,497 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\main_with_checks.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\Application.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Logger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\CrashHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Database.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\EventBus.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\I18n.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\ThreadPool.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Utils.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Config.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\VectorStore.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\AutoUpdater.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\http\HttpClient.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\crypto\CryptoService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\LLMService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\OpenAIProvider.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\AnthropicProvider.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\GeminiProvider.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\AzureProvider.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\embed\EmbedService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\imggen\ImageGenService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\websearch\WebSearchService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\ocr\OcrService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\screen\ScreenService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\input\InputService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\window\WindowService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\backup\BackupManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\services\rerank\RerankService.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\ChatManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\Conversation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\Message.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\assistant\AssistantManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\agent\AgentManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\KnowledgeBaseManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\model\ModelManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\mcp\McpManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\notes\NotesManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\translate\TranslateManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\export\ExportManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\automation\AutomationEngine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\automation\FlowGraph.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\scheduler\TaskScheduler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\UIFramework.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\MainWindow.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\Renderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\Theme.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\TrayIcon.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\QuickAssistant.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\DeepLinkHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\UIControl.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\Button.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\TextInput.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\ScrollView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\ListView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\BasicControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\AdvancedControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\SpecialControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\RenderingControls.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\ChatView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\AssistantMarketView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\KnowledgeBaseView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\SettingsView.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\dialogs\DialogBox.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\Application.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Logger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\CrashHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Database.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\EventBus.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Events.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\I18n.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\ThreadPool.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Utils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\Config.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\VectorStore.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\infrastructure\AutoUpdater.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\http\HttpClient.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\crypto\CryptoService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\ILLMProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\LLMService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\OpenAIProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\AnthropicProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\GeminiProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\llm\AzureProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\embed\EmbedService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\embed\IEmbedProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\embed\OpenAIEmbedProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\imggen\ImageGenService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\imggen\IImageGenProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\imggen\DalleProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\websearch\WebSearchService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\websearch\IWebSearchProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\websearch\TavilySearchProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\ocr\OcrService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\screen\ScreenService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\input\InputService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\window\WindowService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\backup\BackupManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\services\rerank\RerankService.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\ChatManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\Conversation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\Message.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\ContextManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\MessageSearch.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\MultiModelRunner.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\chat\StreamProcessor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\assistant\AssistantManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\assistant\Assistant.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\assistant\AssistantMarket.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\assistant\PromptOptimizer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\agent\AgentManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\agent\AgentApiServer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\KnowledgeBaseManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\DocumentIngester.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\KbExporter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\KnowledgeBase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\RagEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\TextChunker.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\knowledgebase\VectorIndexer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\model\ModelManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\model\ApiKeyVault.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\model\ModelProfile.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\model\ModelTester.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\model\ProviderRegistry.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\mcp\McpManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\notes\NotesManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\translate\TranslateManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\export\ExportManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\export\ImageExporter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\export\JsonExporter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\export\MarkdownExporter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\export\WordExporter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\automation\AutomationEngine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\automation\FlowGraph.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\modules\scheduler\TaskScheduler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\UIFramework.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\MainWindow.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\Renderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\Theme.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\TrayIcon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\QuickAssistant.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\DeepLinkHandler.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\UIWhiteboard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\UIControl.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\Button.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\TextInput.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\ScrollView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\ListView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\MarkdownRenderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\BasicControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\AdvancedControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\SpecialControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\controls\RenderingControls.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\ChatView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\AssistantMarketView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\KnowledgeBaseView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\views\SettingsView.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\zongduan\cherry-studio-cpp-clean\src\ui\dialogs\DialogBox.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\zongduan\cherry-studio-cpp-clean\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Natvis Include="D:\vcpkg\installed\x64-windows\share\nlohmann_json\nlohmann_json.natvis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="D:\zongduan\cherry-studio-cpp-clean\resources\resources.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{90E2AB6A-DE51-33AE-B92D-94DFFEF44CD4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{A6F30194-4CF6-3BDA-AB75-926D6A393EBF}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

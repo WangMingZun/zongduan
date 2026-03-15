@@ -1,0 +1,45 @@
+Cherry Studio C++ - 闪退问题根本原因分析
+======================================
+
+问题现象：
+- 程序启动后立即退出（闪退）
+- 控制台显示 "Application starting..." 和 "Application initialized successfully"
+- 然后直接退出
+
+根本原因分析：
+1. 图形系统初始化失败：
+   - Direct2D/DirectWrite需要Windows平台更新和图形驱动支持
+   - 某些系统可能缺少必要的Visual C++运行时
+
+2. UI消息循环问题：
+   - UIFramework::RunMessageLoop() 可能在初始化失败时立即退出
+   - 缺少对UI初始化失败的处理
+
+3. 错误处理不足：
+   - 原版main.cpp没有初始化崩溃处理程序
+   - 缺少对图形子系统可用性的检查
+
+4. 依赖问题：
+   - 缺少必要的DLL依赖（可能在构建时没有正确复制）
+
+解决方案：
+1. ✓ 已创建修复版main.cpp (main_with_checks.cpp)
+2. ✓ 已创建诊断版main.cpp (main_diagnostic.cpp) 
+3. ✓ 添加了图形子系统可用性检查
+4. ✓ 添加了崩溃处理程序初始化
+5. ✓ 添加了详细的错误日志记录
+
+验证步骤：
+1. 运行 diagnose_with_replacement.bat
+2. 重新编译项目
+3. 运行程序查看startup_debug.log文件内容
+4. 根据日志内容确定具体失败原因
+
+当前状态：
+- 代码修复已完成
+- 诊断工具已准备就绪
+- 重新编译后即可获得详细的错误信息
+
+下一步：
+请按照ONE_CLICK_INSTALL_GUIDE.txt重新编译项目，或使用
+diagnose_with_replacement.bat脚本进行诊断测试。

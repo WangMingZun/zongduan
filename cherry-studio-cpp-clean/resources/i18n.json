@@ -1,0 +1,34 @@
+{
+  "zh-CN": {
+    "app_title": "Cherry Studio C++",
+    "welcome_message": "欢迎使用 Cherry Studio C++ - 全智能桌面自动化系统",
+    "menu_file": "文件",
+    "menu_edit": "编辑",
+    "menu_view": "视图",
+    "menu_help": "帮助",
+    "button_ok": "确定",
+    "button_cancel": "取消",
+    "button_save": "保存",
+    "button_load": "加载",
+    "dialog_title": "对话",
+    "assistant_title": "助手",
+    "knowledge_base": "知识库",
+    "settings": "设置"
+  },
+  "en-US": {
+    "app_title": "Cherry Studio C++",
+    "welcome_message": "Welcome to Cherry Studio C++ - Full-featured Desktop Automation System",
+    "menu_file": "File",
+    "menu_edit": "Edit",
+    "menu_view": "View",
+    "menu_help": "Help",
+    "button_ok": "OK",
+    "button_cancel": "Cancel",
+    "button_save": "Save",
+    "button_load": "Load",
+    "dialog_title": "Conversation",
+    "assistant_title": "Assistant",
+    "knowledge_base": "Knowledge Base",
+    "settings": "Settings"
+  }
+}

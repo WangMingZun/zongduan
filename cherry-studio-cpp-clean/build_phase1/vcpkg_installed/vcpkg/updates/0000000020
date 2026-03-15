@@ -1,0 +1,8 @@
+Package: aws-c-auth
+Version: 0.10.0
+Depends: aws-c-cal, aws-c-http, aws-c-sdkutils, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 5edbb80133d066d9f894a485781fb0de193b62ccc099d600243a32d035c86658
+Description: C99 library implementation of AWS client-side authentication: standard credentials providers and signing.
+Status: install ok half-installed

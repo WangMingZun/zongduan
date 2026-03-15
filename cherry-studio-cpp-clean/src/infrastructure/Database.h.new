@@ -1,0 +1,123 @@
+#pragma once
+
+#include <string>
+#include <vector>
+#include <map>
+#include <memory>
+#include <optional>
+#include <cstdint>
+#include <mutex>
+
+namespace cs {
+
+/// 预编译语句（Prepared Statement）- RAII 包装
+class PreparedStatement {
+public:
+    PreparedStatement(void* stmtPtr, std::shared_ptr<std::mutex> mutex);
+    ~PreparedStatement();
+
+    /// 绑定参数
+    bool BindText(int paramIndex, const std::string& value);
+    bool BindInt(int paramIndex, int value);
+    bool BindInt64(int paramIndex, std::int64_t value);
+    bool BindDouble(int paramIndex, double value);
+    bool BindNull(int paramIndex);
+
+    /// 执行查询
+    bool Step();
+    
+    /// 获取列值
+    std::string GetText(int colIndex);
+    int GetInt(int colIndex);
+    std::int64_t GetInt64(int colIndex);
+    double GetDouble(int colIndex);
+
+    /// 重置
+    void Reset();
+
+private:
+    void* stmt_;
+    std::shared_ptr<std::mutex> mutex_;
+};
+
+/// 数据库连接（RAII 包装）
+class DatabaseConnection {
+public:
+    DatabaseConnection(void* dbPtr, std::shared_ptr<std::mutex> mutex);
+    ~DatabaseConnection();
+
+    /// 执行 SQL（非查询）
+    bool Execute(const std::string& sql);
+
+    /// 查询结果（返回行数据）
+    struct Row {
+        std::map<std::string, std::string> columns;
+    };
+    std::vector<Row> Query(const std::string& sql);
+
+    /// 准备语句
+    std::unique_ptr<PreparedStatement> Prepare(const std::string& sql);
+
+private:
+    void* db_;
+    std::shared_ptr<std::mutex> mutex_;
+};
+
+/// 数据库事务（RAII 自动管理）
+class Transaction {
+public:
+    explicit Transaction(DatabaseConnection& conn);
+    ~Transaction();
+
+    /// 提交事务
+    bool Commit();
+    
+    /// 回滚事务
+    bool Rollback();
+
+private:
+    DatabaseConnection& conn_;
+    bool committed_ = false;
+};
+
+/// 数据库主类 - 单例模式
+class Database {
+public:
+    static Database& Instance();
+
+    /// 初始化数据库（打开或创建）
+    /// @param dbPath 数据库文件路径
+    /// @param password 数据库密码（可选，用于 sqlcipher）
+    bool Initialize(const std::string& dbPath, const std::string& password = "");
+
+    /// 获取数据库连接（使用时应立即创建 Transaction）
+    std::unique_ptr<DatabaseConnection> GetConnection();
+
+    /// 执行 SQL（便利方法）
+    bool Execute(const std::string& sql);
+
+    /// 查询（便利方法）
+    struct QueryResult {
+        std::vector<std::map<std::string, std::string>> rows;
+    };
+    QueryResult Query(const std::string& sql);
+
+    /// 关闭数据库
+    void Close();
+
+    /// 检查是否已初始化
+    bool IsInitialized() const;
+
+    ~Database();
+
+private:
+    Database();
+    Database(const Database&) = delete;
+    Database& operator=(const Database&) = delete;
+
+    void* db_;  // sqlite3 指针
+    std::shared_ptr<std::mutex> dbMutex_;
+    bool initialized_ = false;
+};
+
+} // namespace cs

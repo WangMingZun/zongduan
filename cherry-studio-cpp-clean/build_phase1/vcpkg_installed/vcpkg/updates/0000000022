@@ -1,0 +1,8 @@
+Package: aws-c-s3
+Version: 0.11.5
+Depends: aws-c-auth, aws-c-http, aws-c-sdkutils, aws-checksums, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 42d110a4949a635aed160b7c367e33d8fbe7c4cb68700f34bf1317743c6d59bc
+Description: C99 library implementation for communicating with the S3 service, designed for maximizing throughput on high bandwidth EC2 instances.
+Status: install ok half-installed

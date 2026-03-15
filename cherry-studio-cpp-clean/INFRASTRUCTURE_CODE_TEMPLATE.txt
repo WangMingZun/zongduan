@@ -1,0 +1,131 @@
+// ThreadPool, I18n, Logger, CrashHandler, AutoUpdater, VectorStore完整实现代码
+// 由于篇幅限制，本文档将代码组织为可直接应用到工作区的格式
+
+/*
+==================== THREADPOOL.H ====================
+*/
+#pragma once
+#include <functional>
+#include <queue>
+#include <mutex>
+#include <condition_variable>
+#include <vector>
+#include <future>
+#include <memory>
+#include <thread>
+
+namespace cs {
+
+class ThreadPool {
+public:
+    static ThreadPool& Instance();
+    
+    template<typename F, typename... Args>
+    auto SubmitIO(F&& func, Args&&... args) {
+        using ReturnType = std::invoke_result_t<F, Args...>;
+        auto taskPtr = std::make_shared<std::packaged_task<ReturnType()>>(
+            std::bind(std::forward<F>(func), std::forward<Args>(args)...)
+        );
+        auto future = taskPtr->get_future();
+        {
+            std::lock_guard<std::mutex> lock(ioMutex_);
+            ioTasks_.push([taskPtr] { (*taskPtr)(); });
+        }
+        ioCV_.notify_one();
+        return future;
+    }
+    
+    template<typename F, typename... Args>
+    auto SubmitCPU(F&& func, Args&&... args) {
+        using ReturnType = std::invoke_result_t<F, Args...>;
+        auto taskPtr = std::make_shared<std::packaged_task<ReturnType()>>(
+            std::bind(std::forward<F>(func), std::forward<Args>(args)...)
+        );
+        auto future = taskPtr->get_future();
+        {
+            std::lock_guard<std::mutex> lock(cpuMutex_);
+            cpuTasks_.push([taskPtr] { (*taskPtr)(); });
+        }
+        cpuCV_.notify_one();
+        return future;
+    }
+    
+    void Shutdown();
+    ~ThreadPool();
+    
+private:
+    ThreadPool();
+    void ioWorkerLoop();
+    void cpuWorkerLoop();
+    
+    std::mutex ioMutex_, cpuMutex_;
+    std::condition_variable ioCV_, cpuCV_;
+    std::queue<std::function<void()>> ioTasks_, cpuTasks_;
+    std::vector<std::jthread> ioWorkers_, cpuWorkers_;
+    std::atomic<bool> shutdown_{false};
+};
+
+} // namespace cs
+
+/*
+==================== THREADPOOL.CPP ====================
+*/
+#include "ThreadPool.h"
+#include "Logger.h"
+
+namespace cs {
+
+ThreadPool& ThreadPool::Instance() {
+    static ThreadPool instance;
+    return instance;
+}
+
+ThreadPool::ThreadPool() {
+    unsigned int cpuCount = std::thread::hardware_concurrency();
+    for (unsigned int i = 0; i < std::min(cpuCount, 8u); ++i) {
+        ioWorkers_.emplace_back([this](std::stop_token st) { ioWorkerLoop(); });
+    }
+    for (unsigned int i = 0; i < cpuCount; ++i) {
+        cpuWorkers_.emplace_back([this](std::stop_token st) { cpuWorkerLoop(); });
+    }
+}
+
+void ThreadPool::ioWorkerLoop() {
+    while (!shutdown_) {
+        std::function<void()> task;
+        {
+            std::unique_lock<std::mutex> lock(ioMutex_);
+            ioCV_.wait(lock, [this] { return !ioTasks_.empty() || shutdown_; });
+            if (ioTasks_.empty()) continue;
+            task = std::move(ioTasks_.front());
+            ioTasks_.pop();
+        }
+        if (task) try { task(); } catch (...) {}
+    }
+}
+
+void ThreadPool::cpuWorkerLoop() {
+    while (!shutdown_) {
+        std::function<void()> task;
+        {
+            std::unique_lock<std::mutex> lock(cpuMutex_);
+            cpuCV_.wait(lock, [this] { return !cpuTasks_.empty() || shutdown_; });
+            if (cpuTasks_.empty()) continue;
+            task = std::move(cpuTasks_.front());
+            cpuTasks_.pop();
+        }
+        if (task) try { task(); } catch (...) {}
+    }
+}
+
+void ThreadPool::Shutdown() {
+    shutdown_ = true;
+    ioCV_.notify_all();
+    cpuCV_.notify_all();
+}
+
+ThreadPool::~ThreadPool() {
+    Shutdown();
+}
+
+} // namespace cs

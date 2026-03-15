@@ -1,0 +1,219 @@
+cmake_minimum_required(VERSION 3.26)
+project(CherryStudioCpp VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Windows-specific settings
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# Find packages
+find_package(PkgConfig REQUIRED)
+find_package(SQLite3 REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(Tesseract REQUIRED)
+find_package(PkgConfig REQUIRED)
+
+# Include directories
+include_directories(
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/infrastructure
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/services
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/modules
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/ui
+)
+
+# Add executable
+add_executable(CherryStudioCpp WIN32
+    src/main_with_checks.cpp  # 使用修复后的main文件
+    src/Application.cpp
+    src/Application.h
+    # Infrastructure
+    src/infrastructure/Logger.cpp
+    src/infrastructure/Logger.h
+    src/infrastructure/CrashHandler.cpp
+    src/infrastructure/CrashHandler.h
+    src/infrastructure/Database.cpp
+    src/infrastructure/Database.h
+    src/infrastructure/EventBus.cpp
+    src/infrastructure/EventBus.h
+    src/infrastructure/Events.h
+    src/infrastructure/I18n.cpp
+    src/infrastructure/I18n.h
+    src/infrastructure/ThreadPool.cpp
+    src/infrastructure/ThreadPool.h
+    src/infrastructure/Utils.cpp
+    src/infrastructure/Utils.h
+    src/infrastructure/Config.cpp
+    src/infrastructure/Config.h
+    src/infrastructure/VectorStore.cpp
+    src/infrastructure/VectorStore.h
+    src/infrastructure/AutoUpdater.cpp
+    src/infrastructure/AutoUpdater.h
+    # Services
+    # HTTP
+    src/services/http/HttpClient.cpp
+    src/services/http/HttpClient.h
+    # Crypto
+    src/services/crypto/CryptoService.cpp
+    src/services/crypto/CryptoService.h
+    # LLM
+    src/services/llm/ILLMProvider.h
+    src/services/llm/LLMService.cpp
+    src/services/llm/LLMService.h
+    src/services/llm/OpenAIProvider.cpp
+    src/services/llm/OpenAIProvider.h
+    src/services/llm/AnthropicProvider.cpp
+    src/services/llm/AnthropicProvider.h
+    src/services/llm/GeminiProvider.cpp
+    src/services/llm/GeminiProvider.h
+    src/services/llm/AzureProvider.cpp
+    src/services/llm/AzureProvider.h
+    # Embed
+    src/services/embed/EmbedService.cpp
+    src/services/embed/EmbedService.h
+    src/services/embed/IEmbedProvider.h
+    # ImgGen
+    src/services/imggen/ImageGenService.cpp
+    src/services/imggen/ImageGenService.h
+    src/services/imggen/IImageGenProvider.h
+    # WebSearch
+    src/services/websearch/WebSearchService.cpp
+    src/services/websearch/WebSearchService.h
+    src/services/websearch/IWebSearchProvider.h
+    # OCR
+    src/services/ocr/OcrService.cpp
+    src/services/ocr/OcrService.h
+    # Screen
+    src/services/screen/ScreenService.cpp
+    src/services/screen/ScreenService.h
+    # Input
+    src/services/input/InputService.cpp
+    src/services/input/InputService.h
+    # Window
+    src/services/window/WindowService.cpp
+    src/services/window/WindowService.h
+    # Backup
+    src/services/backup/BackupManager.cpp
+    src/services/backup/BackupManager.h
+    # Export
+    src/services/export/ExportService.cpp
+    src/services/export/ExportService.h
+    # Rerank
+    src/services/rerank/RerankService.cpp
+    src/services/rerank/RerankService.h
+    # Modules
+    # Chat
+    src/modules/chat/ChatManager.cpp
+    src/modules/chat/ChatManager.h
+    src/modules/chat/Conversation.cpp
+    src/modules/chat/Conversation.h
+    src/modules/chat/Message.cpp
+    src/modules/chat/Message.h
+    # Assistant
+    src/modules/assistant/AssistantManager.cpp
+    src/modules/assistant/AssistantManager.h
+    # Agent
+    src/modules/agent/AgentManager.cpp
+    src/modules/agent/AgentManager.h
+    # KnowledgeBase
+    src/modules/knowledgebase/KnowledgeBaseManager.cpp
+    src/modules/knowledgebase/KnowledgeBaseManager.h
+    # Model
+    src/modules/model/ModelManager.cpp
+    src/modules/model/ModelManager.h
+    # Prompt
+    src/modules/prompt/PromptManager.cpp
+    src/modules/prompt/PromptManager.h
+    # MCP
+    src/modules/mcp/McpManager.cpp
+    src/modules/mcp/McpManager.h
+    # Notes
+    src/modules/notes/NotesManager.cpp
+    src/modules/notes/NotesManager.h
+    # Translate
+    src/modules/translate/TranslateManager.cpp
+    src/modules/translate/TranslateManager.h
+    # Export
+    src/modules/export/ExportManager.cpp
+    src/modules/export/ExportManager.h
+    # Automation
+    src/modules/automation/AutomationEngine.cpp
+    src/modules/automation/AutomationEngine.h
+    src/modules/automation/FlowGraph.cpp
+    src/modules/automation/FlowGraph.h
+    # Scheduler
+    src/modules/scheduler/TaskScheduler.cpp
+    src/modules/scheduler/TaskScheduler.h
+    # UI
+    src/ui/UIFramework.cpp
+    src/ui/UIFramework.h
+    src/ui/MainWindow.cpp
+    src/ui/MainWindow.h
+    src/ui/Renderer.cpp
+    src/ui/Renderer.h
+    src/ui/Theme.cpp
+    src/ui/Theme.h
+    src/ui/TrayIcon.cpp
+    src/ui/TrayIcon.h
+    src/ui/QuickAssistant.cpp
+    src/ui/QuickAssistant.h
+    src/ui/DeepLinkHandler.cpp
+    src/ui/DeepLinkHandler.h
+    # UI Controls
+    src/ui/controls/UIControl.cpp
+    src/ui/controls/UIControl.h
+    src/ui/controls/Button.cpp
+    src/ui/controls/Button.h
+    src/ui/controls/TextInput.cpp
+    src/ui/controls/TextInput.h
+    src/ui/controls/ScrollView.cpp
+    src/ui/controls/ScrollView.h
+    src/ui/controls/ListView.cpp
+    src/ui/controls/ListView.h
+    src/ui/controls/MarkdownRenderer.h
+    src/ui/controls/BasicControls.cpp
+    src/ui/controls/BasicControls.h
+    src/ui/controls/AdvancedControls.cpp
+    src/ui/controls/AdvancedControls.h
+    src/ui/controls/SpecialControls.cpp
+    src/ui/controls/SpecialControls.h
+    src/ui/controls/RenderingControls.cpp
+    src/ui/controls/RenderingControls.h
+    # UI Views
+    src/ui/views/ChatView.cpp
+    src/ui/views/ChatView.h
+    src/ui/views/AssistantMarketView.cpp
+    src/ui/views/AssistantMarketView.h
+    src/ui/views/KnowledgeBaseView.cpp
+    src/ui/views/KnowledgeBaseView.h
+    src/ui/views/SettingsView.cpp
+    src/ui/views/SettingsView.h
+    # UI Dialogs
+    src/ui/dialogs/DialogBox.cpp
+    src/ui/dialogs/DialogBox.h
+    resources/resources.rc
+)
+
+# Link libraries
+target_link_libraries(CherryStudioCpp
+    SQLite::SQLite3
+    nlohmann_json::nlohmann_json
+    Tesseract::libtesseract
+    # Additional libraries will be added based on vcpkg dependencies
+)
+
+# Compiler options
+if(MSVC)
+  target_compile_options(CherryStudioCpp PRIVATE
+    /W4 /WX /permissive- /sdl /guard:cf /GS /utf-8 /Zc:__cplusplus
+  )
+endif()
+
+# Add preprocessor definitions
+target_compile_definitions(CherryStudioCpp PRIVATE
+  UNICODE
+  _UNICODE
+  WIN32_LEAN_AND_MEAN
+  _CRT_SECURE_NO_WARNINGS
+)

@@ -1,0 +1,8 @@
+Package: aws-c-cal
+Version: 0.9.13
+Depends: aws-c-common, vcpkg-cmake, vcpkg-cmake-config
+Architecture: x64-windows
+Multi-Arch: same
+Abi: 390dba2b70719c6b23110a1435a58e6c3cbeed673bfd799c796b2161c1ec535c
+Description: C99 wrapper for cryptography primitives.
+Status: install ok half-installed
