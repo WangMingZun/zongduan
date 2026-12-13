@@ -1,9 +1,0 @@
-Package: nlohmann-json
-Version: 3.12.0
-Port-Version: 2
-Depends: vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 3d5faafe49b8d2e6e631f312bed1a61226da2e9f9cbcfbb4c765a30ac308cf41
-Description: JSON for Modern C++
-Status: install ok installed

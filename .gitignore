@@ -1,0 +1,27 @@
+# 构建产物：曾经被整包提交进仓，2026-12-14 起不再跟踪
+build/
+build_*/
+test_build/
+cmake-build-*/
+out/
+
+# vcpkg 拉下来的依赖落地目录
+vcpkg_installed/
+
+# 运行与测试输出
+logs/
+*.log
+
+# CMake / Visual Studio 本地生成
+CMakeCache.txt
+CMakeFiles/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.sln
+*.vcxproj*
+.vs/
+
+# Windows
+Thumbs.db

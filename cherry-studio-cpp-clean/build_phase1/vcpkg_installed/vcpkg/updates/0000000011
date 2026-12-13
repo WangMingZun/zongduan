@@ -1,8 +1,0 @@
-Package: aws-c-sdkutils
-Version: 0.2.4
-Depends: aws-c-common, vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: e8ea26fea543fefeb65b69d742379a8fd26d9f60647bf067c933edbafebbd001
-Description: C99 library implementing AWS SDK specific utilities. Includes utilities for ARN parsing, reading AWS profiles, etc...
-Status: install ok installed

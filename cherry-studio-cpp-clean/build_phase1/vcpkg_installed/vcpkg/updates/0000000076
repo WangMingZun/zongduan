@@ -1,7 +1,0 @@
-Package: vcpkg-pkgconfig-get-modules
-Version: 2024-04-03
-Depends: pkgconf
-Architecture: x64-windows
-Multi-Arch: same
-Abi: cb5e6e2aa312fe21c1a1d3e6b5d463e3d3e0caf656a22e01bceaadf283eac93d
-Status: install ok half-installed

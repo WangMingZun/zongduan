@@ -1,8 +1,0 @@
-Package: aws-c-compression
-Version: 0.3.2
-Depends: aws-c-common, vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: d1e7e283a76156752b8ecc29d3c46a89df6efb874dba55de1fee81fbc9270208
-Description: C99 implementation of huffman encoding/decoding
-Status: install ok half-installed

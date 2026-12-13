@@ -1,3 +1,0 @@
-D:/zongduan/cherry-studio-cpp-clean/build_clean/CMakeFiles/CherryStudioCpp.dir
-D:/zongduan/cherry-studio-cpp-clean/build_clean/CMakeFiles/ALL_BUILD.dir
-D:/zongduan/cherry-studio-cpp-clean/build_clean/CMakeFiles/ZERO_CHECK.dir

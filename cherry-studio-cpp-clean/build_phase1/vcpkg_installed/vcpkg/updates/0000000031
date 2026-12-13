@@ -1,6 +1,0 @@
-Package: aws-sdk-cpp
-Feature: dynamodb
-Architecture: x64-windows
-Multi-Arch: same
-Description: C++ SDK for the AWS dynamodb service
-Status: install ok half-installed

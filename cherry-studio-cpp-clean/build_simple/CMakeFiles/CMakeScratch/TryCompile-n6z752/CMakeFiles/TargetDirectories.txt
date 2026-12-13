@@ -1,2 +1,0 @@
-D:/zongduan/cherry-studio-cpp-clean/build_simple/CMakeFiles/CMakeScratch/TryCompile-n6z752/CMakeFiles/cmTC_5e23a.dir
-D:/zongduan/cherry-studio-cpp-clean/build_simple/CMakeFiles/CMakeScratch/TryCompile-n6z752/CMakeFiles/ALL_BUILD.dir

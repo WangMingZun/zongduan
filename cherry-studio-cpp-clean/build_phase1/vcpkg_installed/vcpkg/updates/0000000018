@@ -1,8 +1,0 @@
-Package: aws-c-http
-Version: 0.10.11
-Depends: aws-c-cal, aws-c-common, aws-c-compression, aws-c-io, vcpkg-cmake, vcpkg-cmake-config
-Architecture: x64-windows
-Multi-Arch: same
-Abi: 7e1d9bb874d2011f0cf397784f10e2f5f320fe2284bdf3e5c84161976635d678
-Description: C99 implementation of the HTTP/1.1 and HTTP/2 specifications
-Status: install ok half-installed

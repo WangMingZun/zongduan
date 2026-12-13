@@ -1,8 +1,0 @@
-Package: leptonica
-Version: 1.87.0
-Depends: giflib, libjpeg-turbo, libpng, libwebp, openjpeg, tiff, vcpkg-cmake, vcpkg-cmake-config, zlib
-Architecture: x64-windows
-Multi-Arch: same
-Abi: dcf345d7c163b95b36e60a469a0f9bef953a7efdfe438a6211f67e7a6bc5616f
-Description: An open source library containing software that is broadly useful for image processing and image analysis applications
-Status: install ok half-installed

@@ -1,6 +1,0 @@
-Package: aws-sdk-cpp
-Feature: kinesis
-Architecture: x64-windows
-Multi-Arch: same
-Description: C++ SDK for the AWS kinesis service
-Status: install ok installed

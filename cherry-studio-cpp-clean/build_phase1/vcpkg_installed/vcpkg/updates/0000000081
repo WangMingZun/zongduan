@@ -1,8 +1,0 @@
-Package: libsodium
-Version: 1.0.21
-Depends: vcpkg-msbuild
-Architecture: x64-windows
-Multi-Arch: same
-Abi: e1bde79d5df136745b317b7f42ec4a8e28e3d9eaecfd3bc280ad5105eb66fd56
-Description: A modern and easy-to-use crypto library
-Status: install ok installed
